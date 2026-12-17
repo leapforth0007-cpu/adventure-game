@@ -1,3 +1,4 @@
+
 // Author: Jaskeerat Singh
 // Assignment 2 - The Midnight Radio Station
 
@@ -33,6 +34,36 @@ function renderQuestion() {
             addAnswerButton("Enter the radio room", "radio");
             addAnswerButton("Visit the generator room", "generator");
             addAnswerButton("Go to the rooftop", "rooftop");
+            break;
+
+        // Radio room path.
+        case "radio":
+            question.textContent = "Inside the radio room, you hear a weak voice repeating a series of numbers. What will you do?";
+
+            addAnswerButton("Decode the message", "decode");
+            addAnswerButton("Contact another station", "contact");
+            break;
+
+        case "decode":
+            question.textContent = "The numbers reveal the location of a damaged communication tower. What should you do?";
+
+            addAnswerButton("Investigate the source", "source_found");
+            addAnswerButton("Broadcast a warning", "city_warned");
+            break;
+
+        case "contact":
+            question.textContent = "Another station confirms that emergency communication is failing across the city.";
+
+            addAnswerButton("Request more information", "source_found");
+            addAnswerButton("Send an emergency warning", "city_warned");
+            break;
+
+        case "source_found":
+            question.textContent = "You discover the source of the mysterious transmission and notify the emergency team. You solved the mystery!";
+            break;
+
+        case "city_warned":
+            question.textContent = "Your emergency warning reaches thousands of people. The city is prepared for the situation. You saved the night!";
             break;
 
         default:
