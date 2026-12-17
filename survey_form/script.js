@@ -116,6 +116,20 @@ function validateForm() {
     return valid;
 }
 
+// Add a contribution to the table
+function addContribution(values) {
+    const tableBody = document.getElementById("capsuleResults");
+    const row = document.createElement("tr");
+
+    values.forEach(function (value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    tableBody.appendChild(row);
+}
+
 // Handle form submission
 const form = document.getElementById("capsuleForm");
 
@@ -123,6 +137,38 @@ form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     if (validateForm()) {
-        console.log("Survey validated successfully!");
+        const fullName = document.getElementById("fullName").value;
+        const email = document.getElementById("email").value;
+        const theme = document.querySelector(
+            'input[name="theme"]:checked'
+        ).value;
+
+        const selectedItems = document.querySelectorAll(
+            'input[name="items"]:checked'
+        );
+
+        const items = [];
+
+        selectedItems.forEach(function (item) {
+            items.push(item.value);
+        });
+
+        const location = document.getElementById("location").value;
+        const code = document.getElementById("contributionCode").value;
+        const quantity = document.getElementById("quantity").value;
+        const message = document.getElementById("message").value;
+
+        addContribution([
+            fullName,
+            email,
+            theme,
+            items.join(", "),
+            location,
+            code,
+            quantity,
+            message
+        ]);
+
+        form.reset();
     }
 });
