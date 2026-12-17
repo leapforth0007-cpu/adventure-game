@@ -1,36 +1,61 @@
 
+/* Author: Jaskeerat Singh */
+/* Assignment 2 - The Midnight Radio Station */
+
 body {
     font-family: Arial, sans-serif;
-    background-color: lightgray;
+    background-color: #182433;
+    color: white;
+    margin: 0;
     padding: 20px;
 }
 
-main {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    max-width: 600px;
-    margin: auto;
+#game-container {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: #263849;
+    border-radius: 10px;
+    text-align: center;
 }
 
 h1 {
-    color: darkblue;
+    color: #ffd166;
 }
 
 p {
     font-size: 18px;
+    line-height: 1.6;
+}
+
+#answers {
+    margin-top: 20px;
 }
 
 button {
-    padding: 10px;
-    margin: 5px;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #ffd166;
+    color: #182433;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: lightblue;
+    background-color: #ffbc42;
 }
 
+#restart-btn {
+    margin-top: 25px;
+    background-color: #e2e8f0;
+}
+
+/* Keyboard accessibility */
 button:focus-visible {
-    outline: 3px solid darkblue;
+    outline: 3px solid white;
+    outline-offset: 3px;
 }
