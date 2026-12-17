@@ -4,22 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lost Treasure Adventure</title>
+    <title>The Midnight Radio Station</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <main id="game-container">
+        <h1>The Midnight Radio Station</h1>
 
-    <main>
-        <h1>Lost Treasure Adventure</h1>
+        <p>Make your choices and discover your ending.</p>
 
-        <p id="question" role="status" aria-live="polite">Welcome to the island!</p>
+        <section id="question-container">
+            <h2>Current Situation</h2>
+            <p id="question">Your adventure begins now...</p>
+        </section>
 
         <div id="answers"></div>
 
-        <button id="restart">Restart Game</button>
+        <button id="restart-btn" type="button">
+            Restart Adventure
+        </button>
     </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
