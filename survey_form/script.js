@@ -59,3 +59,70 @@ function clearErrors() {
         error.classList.remove("error-visible");
     });
 }
+
+// Validate the survey form
+function validateForm() {
+    clearErrors();
+
+    let valid = true;
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const location = document.getElementById("location").value;
+    const code = document.getElementById("contributionCode").value.trim();
+    const quantity = document.getElementById("quantity").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!isNotEmpty(fullName)) {
+        showError("fullName", "Please enter your full name.");
+        valid = false;
+    }
+
+    if (!isValidEmail(email)) {
+        showError("email", "Please enter a valid email address.");
+        valid = false;
+    }
+
+    if (!hasCheckedOption("theme")) {
+        showError("theme", "Please select a time capsule theme.");
+        valid = false;
+    }
+
+    if (!hasCheckedOption("items")) {
+        showError("items", "Please select at least one item.");
+        valid = false;
+    }
+
+    if (!isSelected(location)) {
+        showError("location", "Please select a burial location.");
+        valid = false;
+    }
+
+    if (!isValidCode(code)) {
+        showError("contributionCode", "Use the format TC-1234.");
+        valid = false;
+    }
+
+    if (!isValidQuantity(quantity)) {
+        showError("quantity", "Enter a whole number from 1 to 10.");
+        valid = false;
+    }
+
+    if (!isNotEmpty(message)) {
+        showError("message", "Please write a message for 2050.");
+        valid = false;
+    }
+
+    return valid;
+}
+
+// Handle form submission
+const form = document.getElementById("capsuleForm");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (validateForm()) {
+        console.log("Survey validated successfully!");
+    }
+});
