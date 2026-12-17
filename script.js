@@ -96,8 +96,38 @@ function renderQuestion() {
             question.textContent = "You keep the emergency radio running until help arrives. Your decision saves the station!";
             break;
 
+        // Rooftop path.
+        case "rooftop":
+            question.textContent = "You reach the rooftop and notice a damaged antenna and flashing lights in the distance.";
+
+            addAnswerButton("Inspect the antenna", "antenna");
+            addAnswerButton("Investigate the flashing lights", "lights");
+            break;
+
+        case "antenna":
+            question.textContent = "You discover that the winter storm has disconnected the antenna.";
+
+            addAnswerButton("Reconnect the antenna", "signal_restored");
+            addAnswerButton("Use the emergency transmitter", "rescue_arrived");
+            break;
+
+        case "lights":
+            question.textContent = "The flashing lights belong to an emergency rescue vehicle looking for the radio station.";
+
+            addAnswerButton("Send a distress signal", "rescue_arrived");
+            addAnswerButton("Restore the radio connection", "signal_restored");
+            break;
+
+        case "signal_restored":
+            question.textContent = "The radio connection is restored. Emergency messages can reach the city again. Mission accomplished!";
+            break;
+
+        case "rescue_arrived":
+            question.textContent = "The rescue team receives your signal and arrives at the station. You successfully completed your adventure!";
+            break;
+
         default:
-            question.textContent = "This part of the adventure is under development.";
+            question.textContent = "Something went wrong. Please restart the adventure.";
             break;
     }
 }
