@@ -1,38 +1,28 @@
-# Debugging Steps
+# Debugging Analysis
 
-### Screenshot 1 - Breakpoint 1 Before
-I clicked Forest and the debugger stopped at line 9.
+**Author:** Jaskeerat Singh  
+**Project:** The Midnight Radio Station
 
-![Screenshot 1](image.png)
+## Breakpoint 1 – Updating the Game State
 
-### Screenshot 2 - Breakpoint 1 After
-I checked the code and saw that the state changed to forest.
+**Line 19:** `currentState = nextState;`
 
-![Screenshot 2](image-1.png)
+I selected the radio room button and paused the program at line 19. Before updating the state, the game was on the starting screen. The next state was "radio".
 
-### Screenshot 3 - Breakpoint 2 Before
-I stopped at line 20 to check the answer buttons.
+After stepping through the code, currentState changed to "radio". This showed that the game was updating its state based on the selected button.
 
-![Screenshot 3](image-2.png)
+## Breakpoint 2 – Clearing Previous Choices
 
-### Screenshot 4 - Breakpoint 2 After
-I moved to the next line and the old buttons were cleared.
+**Line 28:** `answers.textContent = "";`
 
-![Screenshot 4](image-3.png)
+I placed a breakpoint inside the renderQuestion function. Before executing this line, the previous three choice buttons were still visible.
 
-### Screenshot 5 - Breakpoint 3 Before
-I stopped at line 32 to check the forest question.
+After stepping over the line, the old buttons disappeared. The currentState remained "radio". This showed that the function removes old choices before displaying new ones.
 
-![Screenshot 5](image-4.png)
+## Breakpoint 3 – Adding New Buttons
 
-### Screenshot 6 - Breakpoint 3 After
-I moved forward and checked the new forest choices.
+**Line 23:** `answers.appendChild(button);`
 
-![Screenshot 6](image-5.png)
+I placed a breakpoint inside the addAnswerButton function. The currentState was "radio", the nextState was "decode", and the button text was "Decode the message".
 
-### What I Learned
-I learned how to use breakpoints and check my code step by step.
-
-### Debugging Analysis
-
-When I clicked Forest, the game changed `currentState` to `"forest"`. The old buttons were removed, and the forest question appeared. I used the debugger to check each step.
+After continuing execution, the new radio room buttons appeared on the screen. This showed that the buttons were successfully added to the page. My final screenshot shows the result after
