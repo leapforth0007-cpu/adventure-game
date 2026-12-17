@@ -116,9 +116,16 @@ function validateForm() {
     return valid;
 }
 
+// Get HTML elements
+const form = document.getElementById("capsuleForm");
+const tableBody = document.getElementById("capsuleResults");
+const clearButton = document.getElementById("clearResults");
+
+// Store survey contributions
+let contributions = [];
+
 // Add a contribution to the table
 function addContribution(values) {
-    const tableBody = document.getElementById("capsuleResults");
     const row = document.createElement("tr");
 
     values.forEach(function (value) {
@@ -130,15 +137,37 @@ function addContribution(values) {
     tableBody.appendChild(row);
 }
 
-// Handle form submission
-const form = document.getElementById("capsuleForm");
+// Save contributions to localStorage
+function saveContributions() {
+    localStorage.setItem(
+        "capsuleContributions",
+        JSON.stringify(contributions)
+    );
+}
 
+// Load contributions from localStorage
+function loadContributions() {
+    const savedData = localStorage.getItem("capsuleContributions");
+
+    if (savedData !== null) {
+        contributions = JSON.parse(savedData);
+
+        tableBody.textContent = "";
+
+        contributions.forEach(function (values) {
+            addContribution(values);
+        });
+    }
+}
+
+// Handle form submission
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     if (validateForm()) {
-        const fullName = document.getElementById("fullName").value;
-        const email = document.getElementById("email").value;
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+
         const theme = document.querySelector(
             'input[name="theme"]:checked'
         ).value;
@@ -154,11 +183,11 @@ form.addEventListener("submit", function (event) {
         });
 
         const location = document.getElementById("location").value;
-        const code = document.getElementById("contributionCode").value;
+        const code = document.getElementById("contributionCode").value.trim();
         const quantity = document.getElementById("quantity").value;
-        const message = document.getElementById("message").value;
+        const message = document.getElementById("message").value.trim();
 
-        addContribution([
+        const contribution = [
             fullName,
             email,
             theme,
@@ -167,8 +196,26 @@ form.addEventListener("submit", function (event) {
             code,
             quantity,
             message
-        ]);
+        ];
 
+        // Add and save the contribution
+        contributions.push(contribution);
+        saveContributions();
+
+        // Display the contribution
+        addContribution(contribution);
+
+        // Reset the form
         form.reset();
     }
 });
+
+// Clear all contributions
+clearButton.addEventListener("click", function () {
+    contributions = [];
+    tableBody.textContent = "";
+    localStorage.removeItem("capsuleContributions");
+});
+
+// Load saved contributions when the page opens
+loadContributions();
