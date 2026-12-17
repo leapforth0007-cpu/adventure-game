@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters to 2050</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Letters to 2050</h1>
+        <p>Preserve today. Inspire tomorrow.</p>
+    </header>
+
+    <main>
+        <h2>Time Capsule Survey</h2>
+
+        <p>
+            Our community is creating a time capsule that will
+            be opened in 2050. Share your ideas about what we
+            should preserve for future generations.
+        </p>
+
+        <form id="capsuleForm" novalidate>
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName">
+            <span id="fullNameError" class="error-message"
+                aria-live="polite"></span>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email">
+            <span id="emailError" class="error-message"
+                aria-live="polite"></span>
+
+            <button type="submit">Submit Contribution</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>Letters to 2050 | Community Time Capsule Project</p>
+    </footer>
+</body>
+</html>
