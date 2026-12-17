@@ -1,63 +1,67 @@
+# Adventure Game Plan
 
-# Lost Treasure Adventure
+**Student:** Jaskeerat Singh
 
-## Game Story
+**Game Title:** The Midnight Radio Station
 
-The player arrives on an island to find a lost treasure.
-There are three places to explore: a forest, a cave,
-and a beach.
+## Story Introduction
 
-The player makes choices to decide what happens next.
+You are working at a radio station in Winnipeg during a cold winter night. Suddenly, the power goes out, and a mysterious emergency message arrives. You must investigate the situation and help restore communication before sunrise.
 
-## Path 1: Forest
+## Path 1: Radio Room
 
-The player enters a forest.
+### Decision 1
+- Decode the mysterious message.
+- Contact another radio station.
 
-Decision 1:
-- Follow the river.
-- Follow the animal tracks.
+### Decision 2
+- Investigate the source of the message.
+- Broadcast an emergency warning.
 
-Decision 2:
-- Cross the wooden bridge.
-- Take the longer path.
+### Possible Endings
+- Discover the source of the mysterious signal.
+- Successfully warn the city.
 
-Ending:
-The player finds a hidden treasure near an old cabin.
+## Path 2: Generator Room
 
-## Path 2: Cave
+### Decision 1
+- Inspect the generator.
+- Activate the backup battery.
 
-The player enters a dark cave.
+### Decision 2
+- Restore power to the radio station.
+- Save the remaining power for emergency communication.
 
-Decision 1:
-- Go into the left tunnel.
-- Go into the right tunnel.
+### Possible Endings
+- Successfully restore electricity.
+- Keep emergency communication available until help arrives.
 
-Decision 2:
-- Open the wooden door.
-- Follow the sound of water.
+## Path 3: Rooftop
 
-Ending:
-The player discovers a secret treasure room.
+### Decision 1
+- Inspect the radio antenna.
+- Investigate flashing lights nearby.
 
-## Path 3: Beach
+### Decision 2
+- Restore the radio connection.
+- Send a distress signal.
 
-The player walks along the beach.
-
-Decision 1:
-- Search near the rocks.
-- Explore the old boat.
-
-Decision 2:
-- Dig under the palm tree.
-- Follow the footprints.
-
-Ending:
-The player finds a buried treasure chest.
+### Possible Endings
+- Restore communication with the city.
+- Receive help from a rescue team.
 
 ## Game Features
 
-- The player chooses a path using buttons.
-- Each path has two decisions.
-- The story changes based on the player's choices.
-- The game shows an ending.
-- The player can restart the game.
+- Three different story paths.
+- At least two decision points in each path.
+- Multiple endings based on player choices.
+- Interactive choice buttons.
+- Restart option.
+- Simple and accessible interface.
+
+## Technologies
+
+- HTML for the game structure.
+- CSS for styling.
+- JavaScript for story progression and user interaction.
+- Git and GitHub for version control.
