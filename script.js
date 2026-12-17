@@ -66,6 +66,36 @@ function renderQuestion() {
             question.textContent = "Your emergency warning reaches thousands of people. The city is prepared for the situation. You saved the night!";
             break;
 
+        // Generator room path.
+        case "generator":
+            question.textContent = "You enter the generator room and notice that the backup power system is not working.";
+
+            addAnswerButton("Inspect the generator", "inspect");
+            addAnswerButton("Activate the backup battery", "battery");
+            break;
+
+        case "inspect":
+            question.textContent = "You discover a damaged generator component. A spare component is available nearby.";
+
+            addAnswerButton("Replace the damaged component", "power_restored");
+            addAnswerButton("Save power for communication", "power_saved");
+            break;
+
+        case "battery":
+            question.textContent = "The backup battery has limited power. You must decide how to use it.";
+
+            addAnswerButton("Power the radio equipment", "power_saved");
+            addAnswerButton("Activate the emergency power system", "power_restored");
+            break;
+
+        case "power_restored":
+            question.textContent = "Electricity returns to the radio station. The station is operational again. Mission successful!";
+            break;
+
+        case "power_saved":
+            question.textContent = "You keep the emergency radio running until help arrives. Your decision saves the station!";
+            break;
+
         default:
             question.textContent = "This part of the adventure is under development.";
             break;
