@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letters to 2050</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Letters to 2050</h1>
+        <p>Preserve today. Inspire tomorrow.</p>
+    </header>
+
+    <main>
+        <h2>Time Capsule Survey</h2>
+
+        <p>
+            Our community is creating a time capsule that will
+            be opened in 2050. Share your ideas about what we
+            should preserve for future generations.
+        </p>
+
+        <form id="capsuleForm" novalidate>
+
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName">
+            <span id="fullNameError" class="error-message"
+                aria-live="polite"></span>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email">
+            <span id="emailError" class="error-message"
+                aria-live="polite"></span>
+
+            <fieldset>
+                <legend>What should the time capsule represent?</legend>
+
+                <input type="radio" id="culture"
+                    name="theme" value="Culture">
+                <label for="culture">Culture and traditions</label>
+
+                <input type="radio" id="technology"
+                    name="theme" value="Technology">
+                <label for="technology">Modern technology</label>
+
+                <input type="radio" id="memories"
+                    name="theme" value="Memories">
+                <label for="memories">Personal memories</label>
+
+                <span id="themeError" class="error-message"
+                    aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset>
+                <legend>Which items should we preserve?</legend>
+
+                <input type="checkbox" id="letters"
+                    name="items" value="Letters">
+                <label for="letters">Handwritten letters</label>
+
+                <input type="checkbox" id="photos"
+                    name="items" value="Photographs">
+                <label for="photos">Printed photographs</label>
+
+                <input type="checkbox" id="newspapers"
+                    name="items" value="Newspapers">
+                <label for="newspapers">Newspapers</label>
+
+                <input type="checkbox" id="coins"
+                    name="items" value="Coins">
+                <label for="coins">Coins</label>
+
+                <span id="itemsError" class="error-message"
+                    aria-live="polite"></span>
+            </fieldset>
+
+            <label for="location">
+                Where should the capsule be buried?
+            </label>
+
+            <select id="location" name="location">
+                <option value="">Select a location</option>
+                <option value="Community Garden">
+                    Community Garden
+                </option>
+                <option value="Public Library">
+                    Public Library
+                </option>
+                <option value="Town Square">
+                    Town Square
+                </option>
+                <option value="Community Park">
+                    Community Park
+                </option>
+            </select>
+
+            <span id="locationError" class="error-message"
+                aria-live="polite"></span>
+
+            <label for="contributionCode">Contribution Code:</label>
+            <input type="text" id="contributionCode"
+                name="contributionCode" placeholder="TC-1234">
+
+            <span id="contributionCodeError" class="error-message"
+                aria-live="polite"></span>
+
+            <label for="quantity">
+                How many objects would you contribute?
+            </label>
+
+            <input type="number" id="quantity" name="quantity"
+                min="1" max="10">
+
+            <span id="quantityError" class="error-message"
+                aria-live="polite"></span>
+
+            <label for="message">
+                What message would you leave for people in 2050?
+            </label>
+
+            <textarea id="message" name="message" rows="5"
+                placeholder="Dear people of 2050..."></textarea>
+
+            <span id="messageError" class="error-message"
+                aria-live="polite"></span>
+
+            <button type="submit">Submit Contribution</button>
+
+        </form>
+
+        <!-- Survey results -->
+        <section>
+            <h2>Time Capsule Contributions</h2>
+
+            <p>
+                View the contributions submitted through this survey.
+                Responses will be saved in your browser.
+            </p>
+
+            <div class="table-container">
+                <table aria-label="Time capsule survey contributions">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Theme</th>
+                            <th scope="col">Items</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">Code</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Message</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="capsuleResults"></tbody>
+                </table>
+            </div>
+
+            <button type="button" id="clearResults">
+                Clear Contributions
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Letters to 2050 | Community Time Capsule Project</p>
+    </footer>
+</body>
+</html>

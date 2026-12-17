@@ -1,0 +1,214 @@
+/* Letters to 2050 - Time Capsule Survey */
+/* Author: Jaskeerat Singh */
+
+/* Basic page styling */
+body {
+    margin: 0;
+    background-color: #f5eddf;
+    color: #3e3025;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #382b22;
+    color: #f5dfb5;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+header p {
+    margin: 5px 0;
+}
+
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #fffaf1;
+    border: 1px solid #cbb89d;
+    border-radius: 8px;
+}
+
+h2 {
+    color: #795437;
+}
+
+/* Survey form styling */
+form {
+    margin-top: 25px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #b9a58d;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+fieldset {
+    border: 1px solid #b9a58d;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-weight: bold;
+    color: #65452d;
+}
+
+fieldset label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #795437;
+}
+
+/* Button styling */
+button {
+    background-color: #795437;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background-color: #513821;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: 2px solid #795437;
+    outline-offset: 2px;
+}
+
+/* Validation messages */
+.error-message {
+    color: #a32121;
+    font-size: 14px;
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    visibility: hidden;
+}
+
+.error-visible {
+    visibility: visible;
+}
+
+/* Survey results section */
+section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #cbb89d;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background-color: white;
+}
+
+th,
+td {
+    border: 1px solid #cbb89d;
+    padding: 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background-color: #795437;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5eddf;
+}
+
+tbody tr:hover {
+    background-color: #eadbc5;
+}
+
+/* Clear contributions button */
+#clearResults {
+    background-color: #963e32;
+}
+
+#clearResults:hover {
+    background-color: #702d24;
+}
+
+/* Footer styling */
+footer {
+    background-color: #382b22;
+    color: #f5dfb5;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Responsive design */
+@media screen and (max-width: 600px) {
+    main {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    fieldset label {
+        margin-right: 5px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
